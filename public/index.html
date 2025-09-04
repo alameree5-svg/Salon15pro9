@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صالون 15 للرجال - تسجيل الدخول</title>
+<style>
+  body{margin:0;font-family:'Segoe UI',sans-serif;background:#f9fafb;display:flex;justify-content:center;align-items:center;height:100vh}
+  .login-box{background:#fff;padding:40px;border-radius:16px;box-shadow:0 0 20px rgba(0,0,0,0.1);width:320px;text-align:center}
+  h1{margin:0 0 20px;font-size:20px;color:#111}
+  .welcome{font-size:18px;color:#16a34a;opacity:0;animation:fadeIn 2s forwards}
+  @keyframes fadeIn{to{opacity:1}}
+  input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:14px}
+  button{width:100%;padding:12px;margin-top:12px;background:#22c55e;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+  button:hover{background:#16a34a}
+</style>
+</head>
+<body>
+  <div class="login-box">
+    <h1>✂️🪮 صالون 15 للرجال</h1>
+    <div class="welcome">أهلًا بك في صالون 15 للرجال ✂️🪮</div>
+    <input id="username" placeholder="اسم المستخدم">
+    <input id="password" type="password" placeholder="كلمة المرور">
+    <button onclick="login()">تسجيل الدخول</button>
+    <p id="msg" style="color:red"></p>
+  </div>
+<script>
+async function login(){
+  const u=document.getElementById('username').value;
+  const p=document.getElementById('password').value;
+  try{
+    const res=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});
+    const data=await res.json();
+    if(res.ok){
+      localStorage.setItem('token',data.token);
+      document.getElementById('msg').style.color='green';
+      document.getElementById('msg').textContent='تم تسجيل الدخول بنجاح';
+      // redirect to dashboard.html (to be built)
+    }else{
+      document.getElementById('msg').textContent='❌ بيانات غير صحيحة';
+    }
+  }catch(e){document.getElementById('msg').textContent='خطأ في الاتصال';}
+}
+</script>
+</body>
+</html>
